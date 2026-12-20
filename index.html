@@ -2,19 +2,252 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
+    <!-- 響應式必備：讓手機以裝置實際寬度渲染頁面 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>許方音的部落格</title>
+    <style>
+        /* 字型與文字 */
+        body {
+            margin: 0;
+            font-family: "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 漸層背景（許方音的個人部落格） */
+        #banner {
+            background: linear-gradient(to right, #5f6d81, #9faca6);
+            color: white;
+            padding: 30px;
+        }
+
+        #banner h1 {
+            text-align: center;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        /* 橫向選單（電腦版預設） */
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #d8e1d4;
+        }
+
+        #menu-toggle,
+        .menu-btn {
+            display: none;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            display: inline-block;
+            padding: 10px 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #28353e;
+        }
+
+        nav a:hover {
+            color: #52776e;
+            text-decoration: underline;
+        }
+
+        /* 我的興趣與作品集：底色 */
+        #section2, #section4 {
+            background-color: #eaeee6;
+            margin: 0px;
+            padding: 20px;
+        }
+
+        #section1, #section3 {
+            background-color: #ffffff;
+            margin: 0px;
+            padding: 20px;
+        }
+
+        /* 個人介紹：名字顏色改淺 */
+        #section1 table h1 {
+            color: #5c7187;
+        }
+
+        /* 第一張圖片圓角（結合選擇器） */
+        img.profile-img {
+            border-radius: 50%;
+            max-width: 100%;
+            height: auto;
+        }
+
+        #section1 table a {
+            color: rgb(84, 140, 121);
+        }
+
+        /* Box Model：繪圖作品卡片網格（參考 .program-grid 寫法） */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            max-width: 900px;
+        }
+
+        .card {
+            min-width: 0;
+            background-color: #ffffff;
+            padding: 20px;
+            border: 4px solid #94a4b6;
+            border-bottom-width: 8px;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .card p {
+            margin: 10px 0 0;
+            text-align: center;
+        }
+
+        h2, h3 {
+            color: #4c5e74;
+        }
+
+        /* 程式技能：加寬區塊與表格內容的間距 */
+        #section3 {
+            margin-bottom: 50px;
+        }
+
+        #section3 td {
+            padding: 6px 24px 6px 0;
+        }
+
+        /* 作品集：說明文字置中並設為斜體 */
+        #section4 figure {
+            display: inline-block;
+            margin: 0;
+            max-width: 100%;
+        }
+
+        #section4 iframe,
+        #section4 img {
+            max-width: 100%;
+        }
+
+        #section4 img {
+            height: auto;
+        }
+
+        #section4 figcaption {
+            text-align: center;
+            font-style: italic;
+            color: #616e6b;
+        }
+
+        .mono-note,
+        h1, h2 {
+            font-family: "Chiron GoRound TC", monospace;
+        }
+
+        /* =========================================
+           手機版響應式設計（寬度 700px 以下）
+           ========================================= */
+        @media (max-width: 700px) {
+            /* 1. 選單改為按鈕＋點擊展開下拉選單 */
+            .menu-btn {
+                display: block;
+                padding: 12px 20px;
+                background-color: #5f6d81;
+                color: #ffffff;
+                font-weight: 700;
+                cursor: pointer;
+                text-align: center;
+            }
+
+            nav ul {
+                display: none;
+                background-color: #ffffff;
+            }
+
+            /* 當隱藏的 checkbox 被勾選時，顯示下拉選單 */
+            #menu-toggle:checked + .menu-btn + ul {
+                display: block;
+            }
+
+            nav li {
+                display: block;
+                padding: 0;
+                border-bottom: 2px solid #eaeee6;
+            }
+
+            nav a {
+                display: block;
+                padding: 12px 20px;
+                text-align: center;
+            }
+
+            /* 2. 自我介紹：名字與學校改為顯示在圖片下方 */
+            #section1 table,
+            #section1 tbody,
+            #section1 tr,
+            #section1 td {
+                display: block;
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+
+            #section1 table h1 {
+                margin: 12px 0 4px;
+            }
+
+            /* 3. 繪圖作品改為直向單欄排列 */
+            .card-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .card {
+                padding: 12px;
+            }
+
+            /* 4. 縮小手機版區塊內距 */
+            #banner {
+                padding: 20px 16px;
+            }
+
+            #section1, #section2, #section3, #section4 {
+                padding: 17px;
+            }
+        }
+    </style>
+    <!-- 引入字型 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- 頁頭區 -->
     <header>
-        <h1>許方音的個人部落格</h1>
+        <div id="banner">
+            <h1>許方音的個人部落格</h1>
+        </div>
         <nav>
-            <a href="#section1">關於我</a>
-            <a href="#section2">工作經歷</a>
-            <a href="#section3">技能</a>
-            <a href="#section4">音樂作品</a>
-            <a href="#section5">視訊作品</a>
-            <a href="#section6">圖片作品</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-btn">☰ 選單</label>
+            <ul>
+                <li><a href="#section1">關於我</a></li>
+                <li><a href="#section2">我的興趣</a></li>
+                <li><a href="#section3">程式技能</a></li>
+                <li><a href="#section4">作品集</a></li>
+            </ul>
         </nav>
     </header>
     
@@ -24,54 +257,49 @@
         <article id="section1">
             <header>
                 <h2>關於我</h2>
-                <p>在此部落格中，將分享我在程式開發、日常學習中的點滴。</p>
+                <p>在此部落格中，將分享我的興趣、技能以及過去的作品。</p>
             </header>
             <section>
                 <table cellspacing="20">
                     <tr>
-                        <td><img src="assets/images/許方音-modified.png" alt="許方音"></td>
+                        <td><img class="profile-img" src="assets/images/1794208515314.jpg" alt="許方音" width="250"></td>
                         <td><h1>許方音</h1><p>
                             <em><strong><a href="https://www.ntue.edu.tw/">國立台北教育大學</a></strong>學生</em></p></td>
                     </tr>
                 </table>
             </section>
             <section>
-                <p>我是一位主修資訊科學的大學生，平時專注於 <mark>C++ 與 Java 程式設計</mark>、<mark>資料結構與演算法</mark>，以及 <mark>網頁前端與多媒體互動設計</mark>。</p>
-                <p>在程式與邏輯之外，我也熱愛 <mark>插畫創作</mark>、閱讀小說，希望能將理性嚴謹的工程思維與感性的視覺美學結合，創作出兼具功能性與溫度感的數位作品。</p>
+                <p>我是就讀資訊科學系的許方音，興趣是畫畫、追星和追劇，喜歡小動物，也喜歡旅遊，曾在糕餅店做過短期工讀。</p>
             </section>
         </article>
+        <br>
 
-        <!-- 經歷介紹 -->
+        <!-- 興趣介紹 -->
         <article id="section2">
-            <header>
-                <h2>經歷</h2>
-            </header>
+            <h2>我的興趣</h2>
             <section>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Dates</th>
-                            <th>Experience</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>2025-至今</td>
-                            <td>國立臺北教育大學資訊科學系 課程專題開發</td>
-                        </tr>
-                        <tr>
-                            <td>2025-2026</td>
-                            <td>數位藝術與平面設計接案</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <h3>繪圖作品</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <img src="assets/images/1794208014915.jpg" alt="貼圖">
+                        <p>電繪--Line貼圖創作</p>
+                    </div>
+                    <div class="card">
+                        <img src="assets/images/1794207688993.jpg" alt="纏繞畫">
+                        <p>纏繞畫</p>
+                    </div>
+                    <div class="card">
+                        <img src="assets/images/1797694104337.jpg" alt="人物速寫">
+                        <p>人物速寫</p>
+                    </div>
+                </div>
             </section>
         </article>
 
         <!-- 技能介紹 -->
         <article id="section3">
             <header>
-                <h2>技能</h2>
+                <h2>程式技能</h2>
             </header>
             <section>
                 <table>
@@ -91,39 +319,38 @@
             </section>
         </article>
 
-        <!-- 音樂作品介紹 -->
+        <!-- 作品集 -->
         <article id="section4">
-            <h2>音訊介紹</h2>
-            <audio controls>
-                <source src="assets/audio/audio1.mp3" type="audio/mp3">
-            </audio>
-        </article>
+            <h2>作品集</h2>
+            <h3>音訊作品</h3>
+            <figure>
+                <audio controls>
+                    <source src="assets/audio/audio1.mp3" type="audio/mp3">
+                </audio>
+                <figcaption>使用Google Lyria 3.5生成的音樂作品</figcaption>
+            </figure>
 
-        <!-- 視訊作品介紹 -->
-        <article id="section5">
-            <h2>視訊介紹</h2>
-            <iframe width="400" height="225" src="https://www.youtube.com/embed/6alK_H-uMj8?si=XQkMQ7sI86ztfTJq"
-             title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media;
-              gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </article>
+            <h3>視訊作品</h3>
+            <figure>
+                <iframe width="400" height="225" src="https://www.youtube.com/embed/6alK_H-uMj8?si=XQkMQ7sI86ztfTJq"
+                 title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media;
+                  gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <figcaption>懸疑風格的耳機宣傳影片</figcaption>
+            </figure>
 
-        <!-- 圖片作品集介紹與描述 -->
-        <article id="section6">
-            <h2>插圖作品</h2>
-            <figure style="display:inline-block;">
-                <img src="assets/images/ai_generate.jpg" alt="山間風景" width="450">
-                <figcaption>熱帶風礁島</figcaption>
+            <h3>插圖作品</h3>
+            <figure>
+                <img src="assets/images/ai_generate.jpg" alt="山間風景" width="400">
+                <figcaption>使用Gemini生成的熱帶風礁島插圖</figcaption>
             </figure>
         </article>
-
-
-        <!-- 加入地圖 -->
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.2784024338266!2d121.54206247541927!3d25.02462437782254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a908a8232611%3A0xeebfb2d71a5025c7!2z5ZyL56uL6Ie65YyX5pWZ6IKy5aSn5a24!5e0!3m2!1szh-TW!2stw!4v1731827435609!5m2!1szh-TW!2stw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>        
+        <br><br>
+   
     </main>
     
     <!-- 頁尾區 -->
     <footer>
-        <time datetime="2026-11-23">最後更新日期：2026年11月23日</time>
+       <!-- <time datetime="2026-11-23">最後更新日期：2026年11月23日</time>-->
     </footer>
 </body>
 </html>
