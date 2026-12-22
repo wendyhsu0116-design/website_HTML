@@ -58,14 +58,14 @@
             text-decoration: underline;
         }
 
-        /* 我的興趣與作品集：底色 */
-        #section2, #section4 {
+        /* 各區塊交錯底色 */
+        #section2, #section3 ,#section5{
             background-color: #eaeee6;
             margin: 0px;
             padding: 20px;
         }
 
-        #section1, #section3 {
+        #section1, #section-future, #section4, #section6 {
             background-color: #ffffff;
             margin: 0px;
             padding: 20px;
@@ -87,7 +87,7 @@
             color: rgb(84, 140, 121);
         }
 
-        a:hover{
+        a:hover {
             color: rgb(109, 194, 123);
         }
 
@@ -124,7 +124,7 @@
             color: #4c5e74;
         }
 
-        /* 程式技能：加寬區塊與表格內容的間距 */
+        /* 個人學經歷：加寬區塊與表格內容的間距 */
         #section3 {
             margin-bottom: 50px;
         }
@@ -159,6 +159,41 @@
         h1, h2 {
             font-family: "Chiron GoRound TC", monospace;
         }
+
+        .illustration-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .illustration-row figure {
+            flex: 0 0 auto;
+        }
+
+        .illustration-note {
+            flex: 1 1 260px;
+            min-width: 0;
+            background-color: #f6f8f5;
+            border-left: 4px solid #709b8a;
+            border-radius: 8px;
+            padding: 16px 20px;
+            box-sizing: border-box;
+        }
+
+        .illustration-note h4 {
+            margin: 0 0 6px;
+            color: #4c5e74;
+        }
+
+        .illustration-note p {
+            margin: 0 0 14px;
+        }
+
+        .illustration-note p:last-child {
+            margin-bottom: 0;
+        }
+
 
         /* =========================================
            手機版響應式設計（寬度 700px 以下）
@@ -212,7 +247,7 @@
                 margin: 12px 0 4px;
             }
 
-            /* 3. 繪圖作品改為直向單欄排列 */
+            /* 3. 繪圖作品改為兩欄排列 */
             .card-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
@@ -227,7 +262,7 @@
                 padding: 20px 16px;
             }
 
-            #section1, #section2, #section3, #section4 {
+            #section1, #section2, #section-future, #section3, #section4, #section5, #section6 {
                 padding: 17px;
             }
         }
@@ -249,8 +284,11 @@
             <ul>
                 <li><a href="#section1">關於我</a></li>
                 <li><a href="#section2">我的興趣</a></li>
-                <li><a href="#section3">程式技能</a></li>
+                <li><a href="#section-future">未來發展方向</a></li>
+                <li><a href="#section3">個人學經歷</a></li>
                 <li><a href="#section4">作品集</a></li>
+                <li><a href="#section5">個人技能展示</a></li>
+                <li><a href="#section6">學習心得與反思</a></li>
             </ul>
         </nav>
     </header>
@@ -301,12 +339,32 @@
             </section>
         </article>
 
-        <!-- 技能介紹 -->
-        <article id="section3">
+        <!-- 未來發展方向 -->
+        <article id="section-future">
             <header>
-                <h2>程式技能</h2>
+                <h2>未來發展方向</h2>
             </header>
             <section>
+                <p>未來希望能持續深化資訊科學的程式與系統基礎，並結合自己對繪圖與視覺設計的興趣，朝向<strong>網頁前端開發</strong>、<strong>互動多媒體</strong>或<strong>UI/UX 設計</strong>等領域探索與發展。</p>
+                <p>在接下來的學習階段，我也預計累積更多專題實作經驗，並持續精進語言能力（如日文），希望未來能參與兼具技術力與美感的數位產品開發。</p>
+            </section>
+        </article>
+
+        <!-- 個人學經歷 -->
+        <article id="section3">
+            <header>
+                <h2>個人學經歷</h2>
+            </header>
+            <section>
+                <h3>教育背景</h3>
+                <p>國立台北教育大學 資訊科學系（在學中）</p>
+            </section>
+            <section>
+                <h3>個人學習經歷</h3>
+                <p>選修課程：初階日文(二)、科學與風水、電影賞析、物聯網、機率學</p>
+            </section>
+            <section>
+                <h3>專業技能</h3>
                 <table>
                     <tr>
                         <td>Java</td>
@@ -335,6 +393,32 @@
                 <figcaption>使用Google Lyria 3.5生成的音樂作品</figcaption>
             </figure>
 
+            <h3>插圖作品</h3>
+            <div class="illustration-row">
+                <figure>
+                    <img src="assets/images/ai_generate.jpg" alt="山間風景" width="400">
+                    <figcaption>使用Gemini生成的熱帶風礁島插圖</figcaption>
+                </figure>
+                <div class="illustration-note">
+                    <h4>設計理念</h4>
+                    <p>參考巴里島的自然景觀，想設計出有熱帶風格的礁島，凸顯青山碧水的自然之美。</p>
+                    <h4>對成品的想法</h4>
+                    <p>第二張圖的色調比預期的還要偏紫，比起想像中的自然風格，多了一種童話故事的氛圍。整體的和諧度比想像中高、比想像中有美感，比例失調的問題在插畫風格中較不突兀。</p>
+                </div>
+            </div>
+
+            <h3>從ai商品到廣告文案</h3>
+            <div class="illustration-row">
+                <figure>
+                    <img src="assets/images/螢幕擷取畫面 2026-12-22 131605.png" alt="廣告文案" width="400">
+                    <figcaption>廣告文案</figcaption>
+                </figure>
+                <div class="illustration-note">
+                    <h4>廣告 Slogan</h4>
+                    <p>質感靜收眼底，流暢躍然紙上。</p>
+                </div>
+            </div>
+
             <h3>視訊作品</h3>
             <figure>
                 <iframe width="400" height="225" src="https://www.youtube.com/embed/6alK_H-uMj8?si=XQkMQ7sI86ztfTJq"
@@ -342,12 +426,30 @@
                   gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 <figcaption>懸疑風格的耳機宣傳影片</figcaption>
             </figure>
+        </article>
 
-            <h3>插圖作品</h3>
-            <figure>
-                <img src="assets/images/ai_generate.jpg" alt="山間風景" width="400">
-                <figcaption>使用Gemini生成的熱帶風礁島插圖</figcaption>
-            </figure>
+        <!-- 個人技能展示 -->
+        <article id="section5">
+            <h2>個人技能展示</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="assets/images/螢幕擷取畫面 2026-12-22 134101.png" alt="網頁設計">
+                    <p><strong>網頁設計</strong></p>
+                </div>
+                <div class="card">
+                    <img src="assets/images/螢幕擷取畫面 2026-12-22 134509.png" alt="AI圖像生成">
+                    <p><strong>AI圖像生成</strong></p>
+                </div>
+                <div class="card">
+                    <img src="assets/images/螢幕擷取畫面 2026-12-22 141220.png" alt="AI影像生成">
+                    <p><strong>AI影像生成</strong></p>
+                </div>
+            </div>
+        </article>
+        <!-- 學習心得與反思 -->
+        <article id="section6">
+            <h2>學習心得與反思</h2>
+            <p>在這學期的多媒體課程中，我最滿意的作品是課程中的專案。製作過程中，雖然曾因為與組員對劇本及拍攝方式的想法不同而產生分歧，實際拍攝時也遇到光線過亮、無法呈現預期效果，以及拍攝場地不斷有人經過等問題，但最後透過與組員溝通、調整拍攝方式，並在後製時加上濾鏡，順利解決了這些困難，也完成了作品。</p><p></p>這次經驗讓我學習到團隊合作與溝通的重要性，也體會到面對突發狀況時，應保持彈性並積極尋找解決方法。此外，透過這學期的課程，我也對多媒體製作有了更多認識，希望未來能持續精進網頁設計的相關技能，並將所學運用在更多不同的作品中。</p>
         </article>
         <br><br>
    
