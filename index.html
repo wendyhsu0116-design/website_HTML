@@ -2,85 +2,31 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <!-- 響應式必備：讓手機以裝置實際寬度渲染頁面 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>許方音的部落格</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 引入 Google 字型 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet">
+
     <style>
-        /* 字型與文字 */
+        /* 全域字型與文字顏色 */
         body {
-            margin: 0;
             font-family: "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
             line-height: 1.6;
-        }
-
-        /* 漸層背景（許方音的個人部落格） */
-        #banner {
-            background: linear-gradient(to right, #5f6d81, #9faca6);
-            color: white;
-            padding: 30px;
-        }
-
-        #banner h1 {
-            text-align: center;
-            letter-spacing: 3px;
-            margin: 0;
-        }
-
-        /* 橫向選單（電腦版預設） */
-        nav {
-            background-color: #ffffff;
-            border-bottom: 1px solid #d8e1d4;
-        }
-
-        #menu-toggle,
-        .menu-btn {
-            display: none;
-        }
-
-        nav ul {
-            list-style-type: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        nav li {
-            display: inline-block;
-            padding: 10px 15px;
-        }
-
-        nav a {
-            text-decoration: none;
             color: #28353e;
         }
 
-        nav a:hover {
-            color: #52776e;
-            text-decoration: underline;
+        h1, h2 {
+            font-family: "Chiron GoRound TC", monospace;
         }
 
-        /* 各區塊交錯底色 */
-        #section2, #section3 ,#section5{
-            background-color: #eaeee6;
-            margin: 0px;
-            padding: 20px;
-        }
-
-        #section1, #section-future, #section4, #section6 {
-            background-color: #ffffff;
-            margin: 0px;
-            padding: 20px;
-        }
-
-        /* 個人介紹：名字顏色改淺 */
-        #section1 table h1 {
-            color: #5c7187;
-        }
-
-        /* 第一張圖片圓角（結合選擇器） */
-        img.profile-img {
-            border-radius: 50%;
-            max-width: 100%;
-            height: auto;
+        h2, h3 {
+            color: #4c5e74;
         }
 
         a {
@@ -91,186 +37,175 @@
             color: rgb(109, 194, 123);
         }
 
-        /* Box Model：繪圖作品卡片網格（參考 .program-grid 寫法） */
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-            max-width: 900px;
+        /* 頁首漸層橫幅 */
+        #banner {
+            background: linear-gradient(to right, #5f6d81, #9faca6);
+            color: white;
+            padding: 32px 20px;
+            text-align: center;
         }
 
-        .card {
-            min-width: 0;
+        #banner h1 {
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        /* 自訂莫蘭迪配色導覽列 */
+        .navbar-custom {
             background-color: #ffffff;
-            padding: 20px;
+            border-bottom: 1px solid #d8e1d4;
+        }
+
+        .navbar-custom .nav-link {
+            color: #28353e;
+            padding: 8px 16px;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #52776e;
+            text-decoration: underline;
+        }
+
+        .navbar-toggler {
+            border-color: #94a4b6;
+        }
+
+        /* 區塊交錯底色 */
+        .bg-sage {
+            background-color: #eaeee6;
+        }
+
+        .section-block {
+            padding: 48px 0;
+        }
+
+        /* 個人介紹大頭照與名字 */
+        .profile-img {
+            width: 220px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 50%;
+        }
+
+        .profile-name {
+            color: #5c7187;
+        }
+
+        /* 繪圖作品與個人技能卡片 */
+        .morandi-card {
             border: 4px solid #94a4b6;
             border-bottom-width: 8px;
             border-radius: 12px;
-            box-sizing: border-box;
+            background-color: #ffffff;
         }
 
-        .card img {
+        .morandi-card img {
+            border-radius: 6px;
+        }
+
+        /* 自訂莫蘭迪按鈕 */
+        .btn-morandi {
+            background-color: #548c79;
+            border-color: #548c79;
+            color: #ffffff;
+        }
+
+        .btn-morandi:hover {
+            background-color: #427060;
+            border-color: #427060;
+            color: #ffffff;
+        }
+
+        /* 專業技能進度條 */
+        .skill-bar-wrap {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .progress {
+            height: 20px;
+            background-color: #d8e1d4;
+            border-radius: 10px;
+        }
+
+        .progress-bar-morandi {
+            background-color: #5f6d81;
+            font-size: 13px;
+        }
+
+        /* 作品集卡片 */
+        .portfolio-card {
+            border: 2px solid #d8e1d4;
+            border-radius: 12px;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        .portfolio-card .card-body {
+            min-width: 0;
+        }
+
+        .portfolio-card figure {
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .portfolio-card img {
             width: 100%;
+            max-width: min(100%, 400px);
             height: auto;
             display: block;
+            margin: 0 auto;
         }
 
-        .card p {
-            margin: 10px 0 0;
-            text-align: center;
+        .portfolio-card audio {
+            width: 100%;
+            max-width: min(100%, 360px);
         }
 
-        h2, h3 {
-            color: #4c5e74;
-        }
-
-        /* 個人學經歷：加寬區塊與表格內容的間距 */
-        #section3 {
-            margin-bottom: 50px;
-        }
-
-        #section3 td {
-            padding: 6px 24px 6px 0;
-        }
-
-        /* 作品集：說明文字置中並設為斜體 */
-        #section4 figure {
-            display: inline-block;
-            margin: 0;
-            max-width: 100%;
-        }
-
-        #section4 iframe,
-        #section4 img {
-            max-width: 100%;
-        }
-
-        #section4 img {
-            height: auto;
-        }
-
-        #section4 figcaption {
+        .portfolio-card figcaption {
             text-align: center;
             font-style: italic;
             color: #616e6b;
+            font-size: 14px;
+            margin-top: 8px;
         }
 
-        .mono-note,
-        h1, h2 {
-            font-family: "Chiron GoRound TC", monospace;
-        }
-
-        .illustration-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-
-        .illustration-row figure {
-            flex: 0 0 auto;
-        }
-
-        .illustration-note {
-            flex: 1 1 260px;
-            min-width: 0;
+        .portfolio-note {
+            text-align: left;
             background-color: #f6f8f5;
             border-left: 4px solid #709b8a;
             border-radius: 8px;
-            padding: 16px 20px;
-            box-sizing: border-box;
+            padding: 14px 18px;
         }
 
-        .illustration-note h4 {
-            margin: 0 0 6px;
+        .portfolio-note h4 {
+            font-size: 16px;
             color: #4c5e74;
+            margin: 0 0 4px;
         }
 
-        .illustration-note p {
-            margin: 0 0 14px;
+        .portfolio-note p {
+            font-size: 15px;
+            margin: 0 0 10px;
         }
 
-        .illustration-note p:last-child {
+        .portfolio-note p:last-child {
             margin-bottom: 0;
         }
 
+        .text-reading {
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+        }
 
-        /* =========================================
-           手機版響應式設計（寬度 700px 以下）
-           ========================================= */
-        @media (max-width: 700px) {
-            /* 1. 選單改為按鈕＋點擊展開下拉選單 */
-            .menu-btn {
-                display: block;
-                padding: 12px 20px;
-                background-color: #5f6d81;
-                color: #ffffff;
-                font-weight: 700;
-                cursor: pointer;
-                text-align: center;
-            }
-
-            nav ul {
-                display: none;
-                background-color: #ffffff;
-            }
-
-            /* 當隱藏的 checkbox 被勾選時，顯示下拉選單 */
-            #menu-toggle:checked + .menu-btn + ul {
-                display: block;
-            }
-
-            nav li {
-                display: block;
-                padding: 0;
-                border-bottom: 2px solid #eaeee6;
-            }
-
-            nav a {
-                display: block;
-                padding: 12px 20px;
-                text-align: center;
-            }
-
-            /* 2. 自我介紹：名字與學校改為顯示在圖片下方 */
-            #section1 table,
-            #section1 tbody,
-            #section1 tr,
-            #section1 td {
-                display: block;
-                width: 100%;
-                text-align: center;
-                box-sizing: border-box;
-            }
-
-            #section1 table h1 {
-                margin: 12px 0 4px;
-            }
-
-            /* 3. 繪圖作品改為兩欄排列 */
-            .card-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 12px;
-            }
-
-            .card {
-                padding: 12px;
-            }
-
-            /* 4. 縮小手機版區塊內距 */
-            #banner {
-                padding: 20px 16px;
-            }
-
-            #section1, #section2, #section-future, #section3, #section4, #section5, #section6 {
-                padding: 17px;
-            }
+        footer {
+            background-color: #eaeee6;
+            color: #616e6b;
+            font-size: 14px;
         }
     </style>
-    <!-- 引入字型 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- 頁頭區 -->
@@ -278,206 +213,292 @@
         <div id="banner">
             <h1>許方音的個人部落格</h1>
         </div>
-        <nav>
-            <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-btn">☰ 選單</label>
-            <ul>
-                <li><a href="#section1">關於我</a></li>
-                <li><a href="#section2">我的興趣</a></li>
-                <li><a href="#section-future">未來發展方向</a></li>
-                <li><a href="#section3">個人學經歷</a></li>
-                <li><a href="#section4">作品集</a></li>
-                <li><a href="#section5">個人技能展示</a></li>
-                <li><a href="#section6">學習心得與反思</a></li>
-            </ul>
+
+        <!-- Bootstrap 5 Navbar 導覽列 -->
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+            <div class="container justify-content-center">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="切換選單">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="ms-1 small">選單</span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+                    <ul class="navbar-nav text-center">
+                        <li class="nav-item"><a class="nav-link" href="#section1">關於我</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#section2">我的興趣</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#section-future">未來發展方向</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#section3">個人學經歷</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#section4">作品集</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#section5">個人技能展示</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#section6">學習心得與反思</a></li>
+                    </ul>
+                </div>
+            </div>
         </nav>
     </header>
-    
+
     <!-- 主內容區 -->
     <main>
-        <!-- 個人介紹 -->
-        <article id="section1">
-            <header>
-                <h2>關於我</h2>
-                <p>在此部落格中，將分享我的興趣、技能以及過去的作品。</p>
-            </header>
-            <section>
-                <table cellspacing="20">
-                    <tr>
-                        <td><img class="profile-img" src="assets/images/1794208515314.jpg" alt="許方音" width="250"></td>
-                        <td><h1>許方音</h1><p>
-                            <em><strong><a href="https://www.ntue.edu.tw/">國立台北教育大學</a></strong>學生</em></p></td>
-                    </tr>
-                </table>
-            </section>
-            <section>
-                <p>我是就讀資訊科學系的許方音，興趣是畫畫、追星和追劇，喜歡小動物，也喜歡旅遊，曾在糕餅店做過短期工讀。</p>
-            </section>
-        </article>
-        <br>
-
-        <!-- 興趣介紹 -->
-        <article id="section2">
-            <h2>我的興趣</h2>
-            <section>
-                <h3>繪圖作品</h3>
-                <div class="card-grid">
-                    <div class="card">
-                        <img src="assets/images/1794208014915.jpg" alt="貼圖">
-                        <p>電繪--Line貼圖創作</p>
-                        <p><a href="https://line.me/S/sticker/35191558"> <em><strong>貼圖連結</strong></em></a></p>
+        <!-- 1. 關於我 -->
+        <article id="section1" class="section-block bg-white">
+            <div class="container text-center">
+                <header class="mb-4">
+                    <h2>關於我</h2>
+                    <p class="mb-0">在此部落格中，將分享我的興趣、技能以及過去的作品。</p>
+                </header>
+                <div class="row justify-content-center align-items-center g-4 mb-4">
+                    <div class="col-12 col-md-auto">
+                        <img class="profile-img" src="assets/images/1794208515314.jpg" alt="許方音">
                     </div>
-                    <div class="card">
-                        <img src="assets/images/1794207688993.jpg" alt="纏繞畫">
-                        <p>纏繞畫</p>
-                    </div>
-                    <div class="card">
-                        <img src="assets/images/1797694104337.jpg" alt="人物速寫">
-                        <p>人物速寫</p>
+                    <div class="col-12 col-md-auto text-center text-md-start">
+                        <h1 class="profile-name mb-1">許方音</h1>
+                        <p class="mb-0"><em><strong><a href="https://www.ntue.edu.tw/">國立台北教育大學</a></strong>學生</em></p>
                     </div>
                 </div>
-            </section>
+                <p class="text-reading mb-0">我是就讀資訊科學系的許方音，興趣是畫畫、追星和追劇，喜歡小動物，也喜歡旅遊，曾在糕餅店做過短期工讀。</p>
+            </div>
         </article>
 
-        <!-- 未來發展方向 -->
-        <article id="section-future">
-            <header>
-                <h2>未來發展方向</h2>
-            </header>
-            <section>
-                <p>未來希望能持續深化資訊科學的程式與系統基礎，並結合自己對繪圖與視覺設計的興趣，朝向<strong>網頁前端開發</strong>、<strong>互動多媒體</strong>或<strong>UI/UX 設計</strong>等領域探索與發展。</p>
-                <p>在接下來的學習階段，我也預計累積更多專題實作經驗，並持續精進語言能力（如日文），希望未來能參與兼具技術力與美感的數位產品開發。</p>
-            </section>
-        </article>
-
-        <!-- 個人學經歷 -->
-        <article id="section3">
-            <header>
-                <h2>個人學經歷</h2>
-            </header>
-            <section>
-                <h3>教育背景</h3>
-                <p>國立台北教育大學 資訊科學系（在學中）</p>
-            </section>
-            <section>
-                <h3>個人學習經歷</h3>
-                <p>選修課程：初階日文(二)、科學與風水、電影賞析、物聯網、機率學</p>
-            </section>
-            <section>
-                <h3>專業技能</h3>
-                <table>
-                    <tr>
-                        <td>Java</td>
-                        <td>⭐⭐</td>
-                    </tr>
-                    <tr>
-                        <td>C++</td>
-                        <td>⭐⭐⭐</td>
-                    </tr>
-                    <tr>
-                        <td>Python</td>
-                        <td>⭐⭐</td>
-                    </tr>
-                </table>
-            </section>
-        </article>
-
-        <!-- 作品集 -->
-        <article id="section4">
-            <h2>作品集</h2>
-            <h3>音訊作品</h3>
-            <div class="illustration-row">
-                <figure>
-                    <audio controls>
-                        <source src="assets/audio/audio1.mp3" type="audio/mp3">
-                    </audio>
-                    <figcaption>使用Google Lyria 3.5生成的音樂作品</figcaption>
-                </figure>
-                <div class="illustration-note">
-                    <h4>作品名稱</h4>
-                    <p>Google Lyria 3.5生成作品</p>
-                    <h4>作品介紹</h4>
-                    <p>以女聲演唱，搭配輕快的音樂旋律，營造活潑、明亮且充滿朝氣的氛圍。</p>
-                </div>
-            </div>
-
-            <h3>插圖作品</h3>
-            <div class="illustration-row">
-                <figure>
-                    <img src="assets/images/ai_generate.jpg" alt="山間風景" width="400">
-                    <figcaption>使用Gemini生成的熱帶風礁島插圖</figcaption>
-                </figure>
-                <div class="illustration-note">
-                    <h4>作品名稱</h4>
-                    <p>熱帶風礁島插圖</p>
-                    <h4>設計理念</h4>
-                    <p>參考巴里島的自然景觀，想設計出有熱帶風格的礁島，凸顯青山碧水的自然之美。</p>
-                    <h4>對成品的想法</h4>
-                    <p>第二張圖的色調比預期的還要偏紫，比起想像中的自然風格，多了一種童話故事的氛圍。整體的和諧度比想像中高、比想像中有美感，比例失調的問題在插畫風格中較不突兀。</p>
-                </div>
-            </div>
-
-            <h3>從ai商品到廣告文案</h3>
-            <div class="illustration-row">
-                <figure>
-                    <img src="assets/images/螢幕擷取畫面 2026-12-22 131605.png" alt="廣告文案" width="400">
-                    <figcaption>廣告文案</figcaption>
-                </figure>
-                <div class="illustration-note">
-                    <h4>廣告 Slogan</h4>
-                    <p>質感靜收眼底，流暢躍然紙上。</p>
-                </div>
-            </div>
-
-            <h3>視訊作品</h3>
-            <div class="illustration-row">
-                <figure>
-                    <iframe width="400" height="225" src="https://www.youtube.com/embed/6alK_H-uMj8?si=XQkMQ7sI86ztfTJq"
-                     title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media;
-                      gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    <figcaption>懸疑風格的耳機宣傳影片</figcaption>
-                </figure>
-                <div class="illustration-note">
-                    <h4>作品名稱</h4>
-                    <p>聲歷其境</p>
-                    <h4>作品介紹</h4>
-                    <p>以懸疑風格呈現耳機廣告</p>
-                    <h4>使用工具</h4>
-                    <p>Gemini、Google Flow</p>
+        <!-- 2. 我的興趣 -->
+        <article id="section2" class="section-block bg-sage">
+            <div class="container text-center">
+                <h2 class="mb-2">我的興趣</h2>
+                <h3 class="h5 mb-4">繪圖作品</h3>
+                <!-- Bootstrap Grid：手機兩欄並排(第三張置中)，平板以上三欄 -->
+                <div class="row g-3 g-md-4 justify-content-center mx-auto" style="max-width: 920px;">
+                    <div class="col-6 col-md-4">
+                        <div class="card morandi-card h-100 p-2 p-md-3">
+                            <img src="assets/images/1794208014915.jpg" class="card-img-top" alt="貼圖">
+                            <div class="card-body px-1 pb-1 pt-3 d-flex flex-column justify-content-between">
+                                <p class="card-text mb-2">電繪--Line貼圖創作</p>
+                                <div>
+                                    <!-- Bootstrap Button -->
+                                    <a href="https://line.me/S/sticker/35191558" class="btn btn-morandi btn-sm">貼圖連結</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="card morandi-card h-100 p-2 p-md-3">
+                            <img src="assets/images/1794207688993.jpg" class="card-img-top" alt="纏繞畫">
+                            <div class="card-body px-1 pb-1 pt-3">
+                                <p class="card-text mb-0">纏繞畫</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="card morandi-card h-100 p-2 p-md-3">
+                            <img src="assets/images/1797694104337.jpg" class="card-img-top" alt="人物速寫">
+                            <div class="card-body px-1 pb-1 pt-3">
+                                <p class="card-text mb-0">人物速寫</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </article>
 
-        <!-- 個人技能展示 -->
-        <article id="section5">
-            <h2>個人技能展示</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <img src="assets/images/螢幕擷取畫面 2026-12-22 134101.png" alt="網頁設計">
-                    <p><strong>網頁設計</strong></p>
-                </div>
-                <div class="card">
-                    <img src="assets/images/螢幕擷取畫面 2026-12-22 134509.png" alt="AI圖像生成">
-                    <p><strong>AI圖像生成</strong></p>
-                </div>
-                <div class="card">
-                    <img src="assets/images/螢幕擷取畫面 2026-12-22 141220.png" alt="AI影像生成">
-                    <p><strong>AI影像生成</strong></p>
+        <!-- 3. 未來發展方向 -->
+        <article id="section-future" class="section-block bg-white">
+            <div class="container text-center">
+                <h2 class="mb-3">未來發展方向</h2>
+                <p class="text-reading">未來希望能持續深化資訊科學的程式與系統基礎，並結合自己對繪圖與視覺設計的興趣，朝向<strong>網頁前端開發</strong>、<strong>互動多媒體</strong>或<strong>UI/UX 設計</strong>等領域探索與發展。</p>
+                <p class="text-reading mb-0">在接下來的學習階段，我也預計累積更多專題實作經驗，並持續精進語言能力（如日文），希望未來能參與兼具技術力與美感的數位產品開發。</p>
+            </div>
+        </article>
+
+        <!-- 4. 個人學經歷 -->
+        <article id="section3" class="section-block bg-sage">
+            <div class="container text-center">
+                <h2 class="mb-4">個人學經歷</h2>
+
+                <section class="mb-4">
+                    <h3 class="h5">教育背景</h3>
+                    <p class="mb-0">國立台北教育大學 資訊科學系（在學中）</p>
+                </section>
+
+                <section class="mb-4">
+                    <h3 class="h5">個人學習經歷</h3>
+                    <p class="text-reading mb-0">選修課程：初階日文(二)、科學與風水、電影賞析、物聯網、機率學</p>
+                </section>
+
+                <section>
+                    <h3 class="h5 mb-3">專業技能</h3>
+                    <!-- Bootstrap Progress Bar -->
+                    <div class="skill-bar-wrap text-start">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Java</span>
+                                <span>⭐⭐</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Java 技能程度" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar progress-bar-morandi" style="width: 40%;">40%</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>C++</span>
+                                <span>⭐⭐⭐</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="C++ 技能程度" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar progress-bar-morandi" style="width: 60%;">60%</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Python</span>
+                                <span>⭐⭐</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Python 技能程度" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar progress-bar-morandi" style="width: 40%;">40%</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </article>
+
+        <!-- 5. 作品集（分為四個 Card 區塊，電腦版 2x2） -->
+        <article id="section4" class="section-block bg-white">
+            <div class="container text-center">
+                <h2 class="mb-4">作品集</h2>
+                <div class="row g-4 justify-content-center">
+                    <!-- 區塊 1：音訊作品 -->
+                    <div class="col-12 col-md-6">
+                        <div class="card portfolio-card h-100">
+                            <div class="card-body d-flex flex-column align-items-center p-4">
+                                <h3 class="card-title h5 mb-3">音訊作品</h3>
+                                <figure class="w-100 mb-3">
+                                    <audio controls class="w-100";>
+                                        <source src="assets/audio/audio1.mp3" type="audio/mp3">
+                                    </audio>
+                                    <figcaption>使用Google Lyria 3.5生成的音樂作品</figcaption>
+                                </figure>
+                                <div class="portfolio-note w-100 flex-grow-1">
+                                    <h4>作品名稱</h4>
+                                    <p>Google Lyria 3.5生成作品</p>
+                                    <h4>作品介紹</h4>
+                                    <p>以女聲演唱，搭配輕快的音樂旋律，營造活潑、明亮且充滿朝氣的氛圍。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 區塊 2：視訊作品 -->
+                    <div class="col-12 col-md-6">
+                        <div class="card portfolio-card h-100">
+                            <div class="card-body d-flex flex-column align-items-center p-4">
+                                <h3 class="card-title h5 mb-3">視訊作品</h3>
+                                <figure class="w-100 mb-3">
+                                    <div class="ratio ratio-16x9">
+                                        <iframe src="https://www.youtube.com/embed/6alK_H-uMj8?si=XQkMQ7sI86ztfTJq"
+                                            title="YouTube video player" class="rounded"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                    </div>
+                                    <figcaption>懸疑風格的耳機宣傳影片</figcaption>
+                                </figure>
+                                <div class="portfolio-note w-100 flex-grow-1">
+                                    <h4>作品名稱</h4>
+                                    <p>聲歷其境</p>
+                                    <h4>作品介紹</h4>
+                                    <p>以懸疑風格呈現耳機廣告</p>
+                                    <h4>使用工具</h4>
+                                    <p>Gemini、Google Flow</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 區塊 3：插圖作品 -->
+                    <div class="col-12 col-md-6">
+                        <div class="card portfolio-card h-100">
+                            <div class="card-body d-flex flex-column align-items-center p-4">
+                                <h3 class="card-title h5 mb-3">插圖作品</h3>
+                                <figure class="w-100 mb-3">
+                                    <img src="assets/images/ai_generate.jpg" alt="熱帶風礁島插圖" class="img-fluid rounded mx-auto d-block">
+                                    <figcaption>使用Gemini生成的熱帶風礁島插圖</figcaption>
+                                </figure>
+                                <div class="portfolio-note w-100 flex-grow-1">
+                                    <h4>作品名稱</h4>
+                                    <p>熱帶風礁島插圖</p>
+                                    <h4>設計理念</h4>
+                                    <p>參考巴里島的自然景觀，想設計出有熱帶風格的礁島，凸顯青山碧水的自然之美。</p>
+                                    <h4>對成品的想法</h4>
+                                    <p>第二張圖的色調比預期的還要偏紫，比起想像中的自然風格，多了一種童話故事的氛圍。整體的和諧度比想像中高、比想像中有美感，比例失調的問題在插畫風格中較不突兀。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 區塊 4：從 AI 商品到廣告文案 -->
+                    <div class="col-12 col-md-6">
+                        <div class="card portfolio-card h-100">
+                            <div class="card-body d-flex flex-column align-items-center p-4">
+                                <h3 class="card-title h5 mb-3">從 AI 商品到廣告文案</h3>
+                                <figure class="w-100 mb-3">
+                                    <img src="assets/images/螢幕擷取畫面 2026-12-22 131605.png" alt="廣告文案" class="img-fluid rounded mx-auto d-block">
+                                    <figcaption>廣告文案</figcaption>
+                                </figure>
+                                <div class="portfolio-note w-100 flex-grow-1">
+                                    <h4>廣告 Slogan</h4>
+                                    <p>質感靜收眼底，流暢躍然紙上。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </article>
-        <!-- 學習心得與反思 -->
-        <article id="section6">
-            <h2>學習心得與反思</h2>
-            <p>在這學期的多媒體課程中，我最滿意的作品是課程中的專案。製作過程中，雖然曾因為與組員對劇本及拍攝方式的想法不同而產生分歧，實際拍攝時也遇到光線過亮、無法呈現預期效果，以及拍攝場地不斷有人經過等問題，但最後透過與組員溝通、調整拍攝方式，並在後製時加上濾鏡，順利解決了這些困難，也完成了作品。</p><p></p>這次經驗讓我學習到團隊合作與溝通的重要性，也體會到面對突發狀況時，應保持彈性並積極尋找解決方法。此外，透過這學期的課程，我也對多媒體製作有了更多認識，希望未來能持續精進網頁設計的相關技能，並將所學運用在更多不同的作品中。</p>
+
+        <!-- 6. 個人技能展示 -->
+        <article id="section5" class="section-block bg-sage">
+            <div class="container text-center">
+                <h2 class="mb-4">個人技能展示</h2>
+                <div class="row g-3 g-md-4 justify-content-center mx-auto" style="max-width: 920px;">
+                    <div class="col-6 col-md-4">
+                        <div class="card morandi-card h-100 p-2 p-md-3">
+                            <img src="assets/images/螢幕擷取畫面 2026-12-22 134101.png" class="card-img-top" alt="網頁設計">
+                            <div class="card-body px-1 pb-1 pt-3">
+                                <p class="card-text mb-0"><strong>網頁設計</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="card morandi-card h-100 p-2 p-md-3">
+                            <img src="assets/images/螢幕擷取畫面 2026-12-22 134509.png" class="card-img-top" alt="AI圖像生成">
+                            <div class="card-body px-1 pb-1 pt-3">
+                                <p class="card-text mb-0"><strong>AI圖像生成</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="card morandi-card h-100 p-2 p-md-3">
+                            <img src="assets/images/螢幕擷取畫面 2026-12-22 141220.png" class="card-img-top" alt="AI影像生成">
+                            <div class="card-body px-1 pb-1 pt-3">
+                                <p class="card-text mb-0"><strong>AI影像生成</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </article>
-        <br><br>
-   
+
+        <!-- 7. 學習心得與反思 -->
+        <article id="section6" class="section-block bg-white">
+            <div class="container text-center">
+                <h2 class="mb-3">學習心得與反思</h2>
+                <p class="text-reading">在這學期的多媒體課程中，我最滿意的作品是課程中的專案。製作過程中，雖然曾因為與組員對劇本及拍攝方式的想法不同而產生分歧，實際拍攝時也遇到光線過亮、無法呈現預期效果，以及拍攝場地不斷有人經過等問題，但最後透過與組員溝通、調整拍攝方式，並在後製時加上濾鏡，順利解決了這些困難，也完成了作品。</p>
+                <p class="text-reading mb-0">這次經驗讓我學習到團隊合作與溝通的重要性，也體會到面對突發狀況時，應保持彈性並積極尋找解決方法。此外，透過這學期的課程，我也對多媒體製作有了更多認識，希望未來能持續精進網頁設計的相關技能，並將所學運用在更多不同的作品中。</p>
+            </div>
+        </article>
     </main>
-    
+
     <!-- 頁尾區 -->
-    <footer>
-       <!-- <time datetime="2026-11-23">最後更新日期：2026年11月23日</time>-->
+    <footer class="text-center py-3">
+        <!-- <time datetime="2026-11-23">最後更新日期：2026年11月23日</time> -->
     </footer>
+
+    <!-- Bootstrap 5 JS（手機版漢堡選單展開必備） -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
